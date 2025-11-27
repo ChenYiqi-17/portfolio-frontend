@@ -4,8 +4,8 @@ A modern React-based portfolio website with blog functionality, built with Vite 
 
 ## Live URLs
 
-- **Frontend URL**: [Your deployed frontend URL]
-- **Backend API URL**: [Your deployed API URL]
+- **Frontend URL**: https://portfolio-frontend-one-mu.vercel.app
+- **Backend API URL**: https://portfolio-api-steel.vercel.app
 
 ## Features
 
@@ -36,21 +36,51 @@ A modern React-based portfolio website with blog functionality, built with Vite 
 - `/register` - User registration
 - `/admin` - Protected admin dashboard
 
-## Installation
+## Getting Started
 
-1. Clone the repository
+### Prerequisites
+
+- Node.js (v16 or higher)
+- npm or yarn
+
+### Installation
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/ChenYiqi-17/portfolio-frontend.git
+   cd portfolio-frontend
+   ```
+
 2. Install dependencies:
    ```bash
    npm install
    ```
-3. Create a `.env` file (optional):
+
+3. Create a `.env` file in the root directory:
+   ```env
+   VITE_API_URL=https://portfolio-api-steel.vercel.app
    ```
+
+   For local development with a local backend:
+   ```env
    VITE_API_URL=http://localhost:5000
    ```
+
 4. Start the development server:
    ```bash
    npm run dev
    ```
+
+5. Open your browser and navigate to `http://localhost:5173`
+
+## Connecting to the Backend API
+
+This frontend is designed to work with the Portfolio API backend.
+
+- **Production**: The frontend is configured to connect to `https://portfolio-api-steel.vercel.app`
+- **Local Development**: Set `VITE_API_URL=http://localhost:5000` in your `.env` file and run the backend locally
+
+Backend Repository: https://github.com/ChenYiqi-17/portfolio-api
 
 ## Build for Production
 
@@ -66,7 +96,7 @@ The built files will be in the `dist` folder.
 
 1. Push your code to GitHub
 2. Connect your repository to Vercel
-3. Set environment variable: `VITE_API_URL=your_api_url`
+3. Set environment variable: `VITE_API_URL=https://portfolio-api-steel.vercel.app`
 4. Deploy
 
 ### Netlify
@@ -75,12 +105,16 @@ The built files will be in the `dist` folder.
 2. Connect your repository to Netlify
 3. Set build command: `npm run build`
 4. Set publish directory: `dist`
-5. Set environment variable: `VITE_API_URL=your_api_url`
+5. Set environment variable: `VITE_API_URL=https://portfolio-api-steel.vercel.app`
 6. Deploy
 
-## Connecting to Backend
+## Available Scripts
 
-Make sure to set the `VITE_API_URL` environment variable to point to your deployed backend API. For local development, the default is `http://localhost:5000`.
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Start development server |
+| `npm run build` | Build for production |
+| `npm run preview` | Preview production build |
 
 ## License
 
