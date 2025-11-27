@@ -1,0 +1,291 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Noto Sans SC', 'PingFang SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #fdfbf7;
+  color: #292524;
+}
+
+/* 东方美学装饰元素 */
+.oriental-divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.oriental-divider::before,
+.oriental-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #d6d3d1, transparent);
+}
+
+/* 水墨晕染效果 */
+.ink-blur {
+  position: relative;
+}
+
+.ink-blur::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 0%, rgba(253, 251, 247, 0.8) 70%);
+  pointer-events: none;
+}
+
+/* 印章样式 */
+.seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid #d4412b;
+  color: #d4412b;
+  font-family: 'Noto Serif SC', serif;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  transform: rotate(-3deg);
+}
+
+/* 垂直文字 */
+.vertical-text {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+/* 毛笔书法标题风格 */
+.brush-title {
+  font-family: 'Noto Serif SC', serif;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  position: relative;
+}
+
+.brush-title::after {
+  content: '';
+  position: absolute;
+  bottom: -0.5rem;
+  left: 0;
+  width: 3rem;
+  height: 3px;
+  background: linear-gradient(90deg, #d4412b, transparent);
+}
+
+/* 按钮组件 - 使用原生CSS */
+.btn-primary {
+  padding: 0.875rem 2rem;
+  background-color: #292524;
+  color: #fdfbf7;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  border: 1px solid #44403c;
+  transition: all 0.5s ease-out;
+}
+
+.btn-primary:hover {
+  background-color: #1c1917;
+}
+
+.btn-secondary {
+  padding: 0.875rem 2rem;
+  background-color: transparent;
+  color: #44403c;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  border: 1px solid #d6d3d1;
+  transition: all 0.5s ease-out;
+}
+
+.btn-secondary:hover {
+  border-color: #78716c;
+  color: #1c1917;
+}
+
+.btn-accent {
+  padding: 0.875rem 2rem;
+  background-color: #d4412b;
+  color: white;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  border: 1px solid #b23420;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  transition: all 0.5s ease-out;
+}
+
+.btn-accent:hover {
+  background-color: #b23420;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* 卡片组件 */
+.card {
+  background-color: #fefdfb;
+  border: 1px solid rgba(231, 229, 228, 0.5);
+  overflow: hidden;
+  box-shadow: 0 2px 15px -3px rgba(0, 0, 0, 0.07), 0 10px 20px -2px rgba(0, 0, 0, 0.04);
+  transition: all 0.5s ease-out;
+}
+
+.card:hover {
+  box-shadow: 0 4px 20px -2px rgba(28, 25, 23, 0.08);
+}
+
+.card-elegant {
+  background-color: #fefdfb;
+  border: 1px solid rgba(231, 229, 228, 0.3);
+  overflow: hidden;
+  box-shadow: 0 4px 20px -2px rgba(28, 25, 23, 0.08);
+  transition: all 0.5s ease-out;
+}
+
+.card-elegant:hover {
+  box-shadow: 0 20px 40px -15px rgba(28, 25, 23, 0.15);
+  transform: translateY(-4px);
+}
+
+/* 输入框组件 */
+.input {
+  width: 100%;
+  padding: 0.875rem 1.25rem;
+  background-color: #fdfbf7;
+  border: 1px solid #e7e5e4;
+  color: #292524;
+  transition: all 0.3s ease;
+}
+
+.input::placeholder {
+  color: #a8a29e;
+}
+
+.input:focus {
+  outline: none;
+  border-color: #a8a29e;
+  background-color: #fefdfb;
+}
+
+/* 标签组件 */
+.label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #57534e;
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.05em;
+}
+
+/* 东方风格标签 */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  background-color: #faf6ed;
+  color: #57534e;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border-left: 2px solid #e85d47;
+}
+
+.tag-outline {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid #e7e5e4;
+  color: #78716c;
+  font-size: 0.875rem;
+  transition: all 0.3s ease;
+}
+
+.tag-outline:hover {
+  border-color: #62a28c;
+  color: #386b5b;
+}
+
+/* 章节标题 */
+.section-title {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 2rem;
+  font-weight: 600;
+  color: #292524;
+  letter-spacing: 0.05em;
+}
+
+@media (min-width: 768px) {
+  .section-title {
+    font-size: 2.25rem;
+  }
+}
+
+.section-subtitle {
+  color: #78716c;
+  font-size: 1.125rem;
+  line-height: 1.75;
+  max-width: 42rem;
+}
+
+/* 装饰线 */
+.decorative-line {
+  width: 4rem;
+  height: 1px;
+  background: linear-gradient(90deg, #d4412b, transparent);
+}
+
+.decorative-line-center {
+  width: 6rem;
+  height: 1px;
+  margin-left: auto;
+  margin-right: auto;
+  background: linear-gradient(90deg, transparent, #d6d3d1, transparent);
+}
+
+/* 页面过渡动画 */
+.page-enter {
+  animation: pageEnter 0.6s ease-out;
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 滚动条美化 */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #faf6ed;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d6d3d1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a29e;
+}
+
+/* 选中文字样式 */
+::selection {
+  background-color: #fcd2ca;
+  color: #292524;
+}
